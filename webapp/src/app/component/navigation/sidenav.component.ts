@@ -299,7 +299,7 @@ export class SidenavComponent implements OnInit, AfterViewInit {
             'search-documents/' +
               localStorage.getItem('currentUserId') +
               '?searchString=' +
-              this.value,
+              encodeURIComponent(this.value),
           )
           .toPromise();
         const foundElements = JSON.parse(JSON.stringify(result));
